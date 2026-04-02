@@ -6,8 +6,9 @@ from .serializers import *
 import jwt
 from datetime import datetime, timedelta
 from drf_spectacular.utils import extend_schema
+import os
 
-SECRET_KEY = 'arjunps10231231ewacw'
+SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'arjunps10231231ewacw')
 
 
 @extend_schema(request=LoginSerializer, responses={200: LoginResponseSerializer, 400: ErrorSerializer, 403: ErrorSerializer, 404: ErrorSerializer, 500: ErrorSerializer})

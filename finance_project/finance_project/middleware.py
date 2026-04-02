@@ -1,8 +1,9 @@
 import jwt
 import re
+import os
 from django.http import JsonResponse
 
-SECRET_KEY = 'arjunps10231231ewacw'
+SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'arjunps10231231ewacw')
 
 OPEN_ROUTES = ['/api/users/login/', '/api/schema/', '/api/docs/']
 
